@@ -1,110 +1,54 @@
-<p><a href="https://github.com/blagojevicboban/moodle-block_aipromptgen/actions/workflows/ci.yml">
-  <img class="img-fluid" src="https://github.com/blagojevicboban/moodle-block_aipromptgen/actions/workflows/ci.yml/badge.svg" alt="Moodle Plugin CI"></a> 
-  <a href="https://moodle.org/"><img class="img-fluid" src="https://img.shields.io/badge/Moodle-4.1%20to%205.3-orange.svg" alt="Moodle"></a><span>&nbsp;</span><a href="https://php.net/"><img class="img-fluid" src="https://camo.githubusercontent.com/fb7c72456e13f7d5ecf8486e29d02a2e6775aaf4d18622a63529976b0ed0740e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f5048502d382e312532422d707572706c652e737667" alt="PHP"></a><span>&nbsp;</span><a href="https://github.com/blagojevicboban/moodle-block_aipromptgen/blob/main/LICENSE"><img class="img-fluid" src="https://camo.githubusercontent.com/1b0c7e4911720d0444c16a1ffd145a039f14a1a7305362ab51184f757a4dd6bc/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c6963656e73652d47504c25323076332d626c75652e737667" alt="License"></a></p>
+<div>
+  <p><strong>AI Tools for Teachers: Prompt Generator Block</strong></p>
+  <p><em>A course-aware AI prompt builder for teachers: build structured prompts for lesson plans, quizzes, rubrics and activities from the data of the course, and get the answer from the AI provider of your choice without leaving Moodle.</em></p>
+  <div>
+    <a href="https://github.com/blagojevicboban/moodle-block_aipromptgen/actions/workflows/ci.yml" target="_blank" rel="noreferrer noopener"><img src="https://github.com/blagojevicboban/moodle-block_aipromptgen/actions/workflows/ci.yml/badge.svg" alt="Moodle Plugin CI"></a>
+    <a href="https://moodle.org" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/Moodle-4.1%20to%205.3-orange.svg" alt="Moodle 4.1 to 5.3"></a>
+    <a href="https://github.com/blagojevicboban/moodle-block_aipromptgen" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg" alt="License GPL v3"></a>
+  </div>
 
-<p>Empower your teachers with a dedicated, course-aware AI prompt builder! The
-  <strong>AI for Teachers</strong> block allows educators to quickly generate
-  highly structured, context-rich instructional prompts directly within their
-  Moodle courses without needing to be "prompt engineers."</p>
-<p>By connecting directly to your course data, the builder eliminates the need
-  to manually type out redundant details. Teachers can use intuitive "Browse"
-  buttons to instantly pull in course sections, learning competencies, and
-  gradebook outcomes. The result? Highly accurate, ready-to-use prompts for
-  creating lesson plans, quizzes, rubrics, and student activities.</p>
-<h3>🆕 What's new in 2.0.0</h3>
-<ul>
-  <li><strong>Security release:</strong> the streaming endpoint now requires a valid session key, AI responses can no
-    longer insert unsafe links, the Gemini API key is no longer sent in the URL, and the rate limit is counted per user.</li>
-  <li><strong>Current AI models:</strong> new defaults for OpenAI, Gemini and Claude, streaming for every provider, and
-    correct handling of models that reason before they answer.</li>
-  <li><strong>Complete Serbian translations</strong> (Latin and Cyrillic) and all interface texts as language strings.</li>
-  <li><strong>Supports Moodle 4.1 to 5.3.</strong></li>
-</ul>
+  <hr>
+  <p><strong>What's New in v2.0.0</strong></p>
+  <ul>
+    <li><strong>Security release:</strong> the streaming endpoint requires a valid session key, AI responses can no longer insert unsafe links, the Gemini API key is no longer sent in the URL, and the rate limit is counted per user.</li>
+    <li><strong>Current AI models:</strong> new defaults for OpenAI, Gemini and Claude, streaming for every provider, and correct handling of models that reason before they answer.</li>
+    <li><strong>Translations:</strong> complete Serbian (Latin and Cyrillic), and every interface text is a language string.</li>
+  </ul>
 
-<h3>✨ Key Features</h3>
-<ul>
-  <li><strong>Course-Aware Context:</strong> The builder automatically prefills
-    the subject name and provides "Browse" modals to seamlessly insert your
-    specific Moodle course sections, activities, learning plan competencies, and
-    gradebook outcomes.</li>
-  <li><strong>Real-Time Generation:</strong> As you select options or type
-    (Student age, Class type, Audience, Language, etc.), the prompt updates
-    instantly and natively.</li>
-  <li><strong>Multi-Provider AI Integration:</strong> Connect your institution's
-    preferred AI provider to seamlessly send prompts and receive responses
-    without ever leaving Moodle. Currently supports:
-    <ul>
-      <li><strong>OpenAI</strong> (ChatGPT)</li>
-      <li><strong>Google Gemini</strong></li>
-      <li><strong>Anthropic Claude</strong></li>
-      <li><strong>DeepSeek</strong></li>
-      <li><strong>Custom OpenAI-compatible API</strong> (Any provider using the OpenAI standard!)</li>
-      <li><strong>Ollama</strong> (Run local models on your own server for total data privacy!)</li>
-    </ul>
-  </li>
-  <li><strong>Quick Templates:</strong> Admins can define custom JSON-based
-    prompt templates with placeholders (like {topic}, {audience}) for one-click
-    highly specialized generation.</li>
-  <li><strong>Advanced Response Viewer:</strong> AI responses are returned in a
-    beautifully formatted modal with 4 distinct view modes: <strong>Rich
-      HTML</strong> (rendered), <strong>Text</strong>, <strong>Raw
-      Markdown</strong>, and <strong>HTML Code</strong>.</li>
-  <li><strong>Smart "Copy" functionality:</strong> One-click copy preserves Rich
-    Text formatting (like bullet points, bold text, and headers) so it pastes
-    perfectly into Microsoft Word, Google Docs, or your Moodle text editor.</li>
-  <li><strong>Teacher-Only Access:</strong> Safely restricted to users with
-    editing capabilities (editing teachers and managers by default)—students
-    cannot access the block.</li>
-</ul>
+  <hr>
+  <p><strong>Core features</strong></p>
+  <ul>
+    <li><strong>Course-aware context:</strong> the subject is filled in, and Browse dialogs insert course sections, activities, learning plan competencies and gradebook outcomes.</li>
+    <li><strong>Guided builder:</strong> topic, student age, class type, audience, language and outcomes; the prompt updates as you choose.</li>
+    <li><strong>Several AI providers:</strong> OpenAI, Google Gemini, Anthropic Claude, DeepSeek, any OpenAI-compatible API, and Ollama for local models on your own server.</li>
+    <li><strong>Streaming answers:</strong> the response appears while it is generated, for every provider.</li>
+    <li><strong>Quick templates:</strong> administrators define JSON templates with placeholders such as {subject}, {topic}, {audience} and {outcomes}.</li>
+    <li><strong>Response viewer:</strong> rendered HTML, plain text, raw Markdown or HTML code; Copy keeps the formatting for Word, Google Docs or the Moodle editor.</li>
+    <li><strong>Administrator controls:</strong> system prompt, temperature, maximum length and a rate limit of requests per user and hour.</li>
+    <li><strong>Teachers only:</strong> the block is limited to users who can edit the course (editing teachers and managers by default).</li>
+  </ul>
 
-<hr>
-<h3>Custom Templates (JSON)</h3>
-<p>You can define your own prompt templates that appear in the dropdown menu.
-  Use placeholders like <code>{subject}</code>, <code>{topic}</code>,
-  <code>{lesson}</code>, <code>{audience}</code>,
-  <code>{outcomes}</code>.</p>
+  <hr>
+  <p><strong>The AI prompt plugins</strong></p>
+  <ul>
+    <li><strong><a href="https://marketplace.moodle.com/plugins/block_aipromptgen" target="_blank" rel="noreferrer noopener">AI tools for teachers - prompt generator</a></strong> (this plugin): the prompt builder as a course block.</li>
+    <li><strong><a href="https://marketplace.moodle.com/plugins/tiny_aipromptgen" target="_blank" rel="noreferrer noopener">Tiny AI Prompt Generator</a></strong>: the same builder as a button in the TinyMCE editor.</li>
+  </ul>
 
-<h4>Example 1: Simple JSON</h4>
-<pre><code>[
-  {
-    "title": "Glossary",
-    "prompt": "Create a list of 10 key terms for {subject}, topic: {topic}. Audience: {audience}."
-  },
-  {
-    "title": "Quick Quiz",
-    "prompt": "Create a multiple choice quiz (5 questions) for these outcomes: {outcomes}."
-  }
-]</code></pre>
+  <hr>
+  <p><strong>Requirements</strong></p>
+  <ul>
+    <li><strong>Moodle:</strong> 4.1 to 5.3, PHP 8.1 or newer.</li>
+    <li><strong>An AI provider:</strong> an API key of OpenAI, Gemini, Claude, DeepSeek or an OpenAI-compatible service, or an Ollama server. Set it in Site administration, Plugins, Blocks, AI for Teachers.</li>
+  </ul>
 
-<h4>Example 2: Complex JSON (Pedagogical Plan)</h4>
-<p>Use <code>\n</code> for new lines.</p>
-<pre><code>[
-  {
-    "title": "Detailed Lesson Plan",
-    "prompt": "Write a 5E lesson plan for {subject}.\n\nTopic: {topic}\nOutcomes: {outcomes}"
-  }
-]</code></pre>
+  <hr>
+  <p><strong>Privacy</strong></p>
+  <p>The plugin stores no personal data in Moodle. When a teacher sends a prompt, the prompt is sent to the AI provider the administrator set up (an outside service, or your own Ollama server). The external services are declared in the Moodle Privacy API.</p>
 
-<h3>🔗 Pair it with our TinyMCE Editor Plugin!</h3>
-<p>Are you looking for a quick AI shortcut directly inside your Moodle text
-  editor for on-the-fly content generation?</p>
-<p>Be sure to check out our companion plugin: <strong><a
-      href="https://moodle.org/plugins/tiny_aipromptgen" target="_blank"
-      rel="noreferrer noopener">Tiny AI Prompt Generator</a></strong>! It brings
-  powerful AI capabilities directly into the standard Moodle TinyMCE toolbar.
-</p>
-<hr>
-<h3>⚙️ Setup &amp; Configuration</h3>
-<ol>
-  <li>Install the plugin from the Moodle Plugins directory or place the folder
-    in <code>blocks/aipromptgen</code>.</li>
-  <li>Add the block to any course page or the Teacher Dashboard.</li>
-  <li><strong>Optional:</strong> To enable the "Send to AI" functionality, enter
-    your API keys (or your local Ollama endpoint) by navigating to <em>Site
-      administration → Plugins → Blocks → AI for Teachers</em>.</li>
-</ol>
-<p>The plugin is a product of Erasmus project:<br>KA220-VET - Cooperation
-  partnerships in vocational education and training<br>Project Title: AI tools
-  for VET schools</p>
-<p>© 2025 AI4Teachers | <a href="https://github.com/blagojevicboban">Boban
-    Blagojević</a></p>
+  <hr>
+  <p>Developed by <strong>Boban Blagojevi&#263;</strong> in the Erasmus+ project AI tools for VET schools (KA220-VET). Languages: English, Serbian (Latin and Cyrillic), Portuguese and Slovak.<br>
+    Source, documentation and issue tracker:
+    <a href="https://github.com/blagojevicboban/moodle-block_aipromptgen" target="_blank" rel="noreferrer noopener">github.com/blagojevicboban/moodle-block_aipromptgen</a><br>
+    Licensed under the GNU GPL v3 or later.</p>
+</div>
