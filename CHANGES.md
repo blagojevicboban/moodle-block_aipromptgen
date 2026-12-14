@@ -1,6 +1,13 @@
 Changes
 =======
 
+2.3.0 (2026-12-14)
+------------------
+* Added: saved prompts. Every prompt sent to an AI provider is kept with its response (50 per course, 90 days by default); a panel on the prompt page reuses a prompt, shows its response or deletes it. Only the teacher who sent it can see it.
+* Added: the form remembers the age, class type, lesson count and duration, language, purpose and audience used last in each course.
+* Added: admin settings to turn the history off and to set the retention in days, and a scheduled task that deletes expired prompts.
+* Added: Privacy API export and deletion for the saved prompts and remembered values, and PHPUnit tests.
+
 2.2.0 (2026-12-14)
 ------------------
 * Added: Create activity. An AI response becomes a Page or Label in the chosen section, hidden from students (new createactivity.php, needs moodle/course:manageactivities).

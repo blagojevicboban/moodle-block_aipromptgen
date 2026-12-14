@@ -1,0 +1,53 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Scheduled task that deletes expired saved prompts.
+ *
+ * @package    block_aipromptgen
+ * @copyright  2026 Boban Blagojević
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+namespace block_aipromptgen\task;
+
+/**
+ * Deletes saved prompts older than the retention period set by the administrator.
+ *
+ * @package    block_aipromptgen
+ * @copyright  2026 Boban Blagojević
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class cleanup_history extends \core\task\scheduled_task {
+    /**
+     * Name of the task.
+     *
+     * @return string
+     */
+    public function get_name(): string {
+        return get_string('task:cleanup_history', 'block_aipromptgen');
+    }
+
+    /**
+     * Delete the expired records.
+     */
+    public function execute(): void {
+        $count = \block_aipromptgen\history::purge_expired();
+        if ($count > 0) {
+            mtrace("  Deleted {$count} expired saved prompt(s).");
+        }
+    }
+}

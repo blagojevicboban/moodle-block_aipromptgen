@@ -45,6 +45,21 @@ if ($ADMIN->fulltree) {
         ''
     ));
 
+    // Saved prompts (history).
+    $settings->add(new admin_setting_configcheckbox(
+        'block_aipromptgen/history_enabled',
+        get_string('setting:history_enabled', 'block_aipromptgen'),
+        get_string('setting:history_enabled_desc', 'block_aipromptgen'),
+        1
+    ));
+    $settings->add(new admin_setting_configtext(
+        'block_aipromptgen/history_days',
+        get_string('setting:history_days', 'block_aipromptgen'),
+        get_string('setting:history_days_desc', 'block_aipromptgen'),
+        90,
+        PARAM_INT
+    ));
+
     // Temperature (0.0 - 2.0).
     $settings->add(new admin_setting_configtext(
         'block_aipromptgen/temperature',

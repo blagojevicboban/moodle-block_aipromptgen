@@ -44,6 +44,7 @@
     * audiences - array
     * classtypes - array
     * airesponse_initial - string
+    * historyenabled - bool, true when saved prompts are on
 
     Example context (json):
     {
@@ -64,7 +65,8 @@
         "purposes": ["Teaching"],
         "audiences": ["Students"],
         "classtypes": ["Online"],
-        "airesponse_initial": ""
+        "airesponse_initial": "",
+        "historyenabled": true
     }
 }}
 
@@ -101,6 +103,17 @@
 
     <!-- AI Response Placeholder -->
     <div id="ai4t-airesponse" style="margin-top:16px;"></div>
+
+    {{#historyenabled}}
+    <div class="ai4t-history mt-3">
+        <button type="button" id="ai4t-history-toggle" class="btn btn-outline-secondary btn-sm" aria-expanded="false" aria-controls="ai4t-history-panel">{{#str}} history:toggle, block_aipromptgen {{/str}}</button>
+        <div id="ai4t-history-panel" class="mt-2" style="display:none;">
+            <p id="ai4t-history-message" class="text-muted" role="status"></p>
+            <ul id="ai4t-history-list" class="list-group mb-2"></ul>
+            <button type="button" id="ai4t-history-clear" class="btn btn-outline-danger btn-sm" style="display:none;">{{#str}} history:clear, block_aipromptgen {{/str}}</button>
+        </div>
+    </div>
+    {{/historyenabled}}
 </div>
 {{/hasgenerated}}
 

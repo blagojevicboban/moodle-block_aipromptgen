@@ -45,6 +45,12 @@ $PAGE->set_heading(get_string('pluginname', 'block_aipromptgen'));
 
 // Initialize JS.
 $PAGE->requires->js_call_amd('block_aipromptgen/ui', 'init');
+$historyenabled = \block_aipromptgen\history::enabled();
+if ($historyenabled) {
+    $ajaxurl = (new moodle_url('/blocks/aipromptgen/ajax.php'))->out(false);
+    $PAGE->requires->js_call_amd('block_aipromptgen/history', 'init', [$ajaxurl, $courseid, sesskey()]);
+    $PAGE->requires->js_call_amd('block_aipromptgen/remember', 'init', [$ajaxurl, $courseid, sesskey()]);
+}
 $cancreateactivity = has_capability('moodle/course:manageactivities', $context);
 if ($cancreateactivity) {
     $PAGE->requires->js_call_amd('block_aipromptgen/activity', 'init', [
@@ -66,7 +72,8 @@ $customdata = [
     'templates' => helper::get_templates(),
 ];
 $mform = new \block_aipromptgen\form\prompt_form(null, $customdata);
-$mform->set_data(['courseid' => $courseid]);
+// Values the teacher used last in this course.
+$mform->set_data(['courseid' => $courseid] + \block_aipromptgen\history::get_remembered($courseid));
 
 // Handle Form Submission.
 $generatedprompt = '';
@@ -172,6 +179,7 @@ $tmpldata = [
     'providersavailable' => $providersavailable,
 
     'airesponse_initial' => $airesponse,
+    'historyenabled' => $historyenabled,
 
     // Create an activity from the response.
     'cancreateactivity' => $cancreateactivity,
