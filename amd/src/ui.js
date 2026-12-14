@@ -183,7 +183,7 @@ define([], function() {
 
                     var refreshState = function() {
                         var opt = select.options[select.selectedIndex];
-                        var unconfigured = opt && /✕\s*$/.test(opt.textContent || '');
+                        var unconfigured = !!opt && opt.dataset.notconfigured === '1';
                         sendBtn.disabled = (!gen.value.trim() || unconfigured);
                     };
 

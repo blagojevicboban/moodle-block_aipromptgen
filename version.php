@@ -26,8 +26,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_aipromptgen';
-$plugin->version   = 2026121403;
-$plugin->release   = '2.3.0';
+$plugin->version   = 2026121404;
+$plugin->release   = '2.3.1';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->requires  = 2022112800; // Moodle 4.1+.
 $plugin->supported = [401, 503];

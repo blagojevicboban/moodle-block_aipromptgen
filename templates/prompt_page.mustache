@@ -31,7 +31,7 @@
     Context variables required for this template:
     * hasgenerated - bool, true if prompt was generated
     * generatedprompt - string, the generated text
-    * provideroptions - array of {value, label, selected}
+    * provideroptions - array of {value, label, selected, configured}
     * backurl - string, URL to course
     * providersavailable - bool
     * sesskey - string
@@ -53,7 +53,7 @@
         "sesskey": "sesskey",
         "generatedprompt": "Test prompt",
         "provideroptions": [
-            {"value": "openai", "label": "OpenAI", "selected": true},
+            {"value": "openai", "label": "OpenAI", "selected": true, "configured": true},
             {"value": "ollama", "label": "Ollama (Local)"}
         ],
         "providersavailable": true,
@@ -88,7 +88,7 @@
             
             <select id="ai4t-provider" class="custom-select" style="width:auto;display:inline-block;margin-left:12px;">
                 {{#provideroptions}}
-                    <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                    <option value="{{value}}" {{#selected}}selected{{/selected}} {{^configured}}data-notconfigured="1"{{/configured}}>{{label}}</option>
                 {{/provideroptions}}
             </select>
     
