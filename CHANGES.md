@@ -1,6 +1,12 @@
 Changes
 =======
 
+2.0.1 (2026-12-14)
+------------------
+* Translations: Portuguese and Slovak strings for providers, errors, privacy, settings and templates.
+* Fix: Markdown text such as *italic* followed by a space is no longer broken into a list.
+* Cleanup: no console output from the copy status.
+
 2.0.0 (2026-11-01)
 ------------------
 * Security: The streaming endpoint accepts only POST requests with a valid sesskey (before, any link could start a paid AI request).

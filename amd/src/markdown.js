@@ -47,7 +47,9 @@ define([], function() {
         res = res.replace(/\*\s+\*/g, '**');
 
         // 4. Force newlines before list items or headers if they are clumped with text
-        res = res.replace(/([a-z\u00C0-\u00FF0-9.!?])(\s*)([*\-+] |\d+\. |#{1,6} )/g, '$1\n$3');
+        // A marker glued to the word ("*italic* here") closes an emphasis, so it needs a space or sentence punctuation before it.
+        res = res.replace(/([.!?])(\s*)([*\-+] |\d+\. |#{1,6} )/g, '$1\n$3');
+        res = res.replace(/([a-z\u00C0-\u00FF0-9])(\s+)([*\-+] |\d+\. |#{1,6} )/g, '$1\n$3');
 
         // 5. Convert plus-sign lists to standard asterisk lists
         res = res.replace(/^\s*\+\s+/gm, '* ');

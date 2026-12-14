@@ -414,8 +414,6 @@ define([], function() {
                         setTimeout(function() {
                             status.style.display = 'none';
                         }, 2000);
-                    } else {
-                        window.console.log(msg);
                     }
                 };
 
