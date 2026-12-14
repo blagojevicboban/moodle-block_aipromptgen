@@ -197,7 +197,7 @@ define([], function() {
                         var provider = select.value;
                         var form = document.getElementById('ai4t-send-form');
 
-                        if (['openai', 'ollama', 'gemini', 'claude', 'deepseek', 'custom'].indexOf(provider) !== -1) {
+                        if (['openai', 'ollama', 'gemini', 'claude', 'deepseek', 'custom', 'coreai'].indexOf(provider) !== -1) {
                             e.preventDefault();
                             var resp = document.getElementById('ai4t-airesponse-body') ||
                                        document.getElementById('ai4t-airesponse');

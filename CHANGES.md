@@ -1,6 +1,11 @@
 Changes
 =======
 
+2.1.0 (2026-12-14)
+------------------
+* Added: Moodle AI provider (Moodle 4.5+), prompts go through the providers set up in Site administration. The answer is not streamed.
+* Added: PHPUnit tests for the provider.
+
 2.0.1 (2026-12-14)
 ------------------
 * Translations: Portuguese and Slovak strings for providers, errors, privacy, settings and templates.

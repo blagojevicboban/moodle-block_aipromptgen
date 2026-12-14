@@ -106,6 +106,7 @@ core_php_time_limit::raise(0);
 \core\session\manager::write_close();
 
 $client = new \block_aipromptgen\ai_client();
+$client->set_context(context_course::instance($courseid));
 block_aipromptgen_send_event(get_string('status_started', 'block_aipromptgen'), 'start');
 $error = $client->stream_request($provider, $rawprompt, function (string $text): void {
     block_aipromptgen_send_event($text, 'chunk');

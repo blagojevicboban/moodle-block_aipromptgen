@@ -52,6 +52,11 @@ class provider implements
      */
     public static function get_metadata(collection $collection): collection {
         foreach (\block_aipromptgen\ai_client::PROVIDERS as $provider) {
+            if ($provider === 'coreai') {
+                // Requests go through the Moodle AI subsystem, which declares its own data.
+                $collection->add_subsystem_link('core_ai', [], 'privacy:metadata:coreai');
+                continue;
+            }
             $collection->add_external_location_link(
                 $provider,
                 ['prompt' => 'privacy:metadata:prompt'],

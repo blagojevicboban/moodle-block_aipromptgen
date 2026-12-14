@@ -39,7 +39,7 @@ use moodle_exception;
  */
 class ai_client {
     /** @var string[] Supported providers. */
-    public const PROVIDERS = ['openai', 'gemini', 'claude', 'deepseek', 'custom', 'ollama'];
+    public const PROVIDERS = ['openai', 'gemini', 'claude', 'deepseek', 'custom', 'ollama', 'coreai'];
 
     /** @var string[] Model used when the admin setting is empty. */
     public const DEFAULT_MODELS = [
@@ -49,6 +49,7 @@ class ai_client {
         'deepseek' => 'deepseek-chat',
         'custom' => '',
         'ollama' => 'llama3',
+        'coreai' => '',
     ];
 
     /** @var int Output token ceiling for models that reason before they answer (reasoning counts towards the limit). */
@@ -66,6 +67,9 @@ class ai_client {
     /** @var int Maximum tokens in the AI response. */
     private $maxtokens;
 
+    /** @var \context|null Context the Moodle AI subsystem records the request in. */
+    private $context = null;
+
     /**
      * Constructor. Reads the plugin configuration.
      */
@@ -77,6 +81,76 @@ class ai_client {
 
         $rawmax = $this->setting('max_tokens');
         $this->maxtokens = ($rawmax !== '' && (int)$rawmax > 0) ? (int)$rawmax : 1024;
+    }
+
+    /**
+     * Set the context in which Moodle AI requests are made and logged (normally the course).
+     *
+     * @param \context $context The context.
+     */
+    public function set_context(\context $context): void {
+        $this->context = $context;
+    }
+
+    /**
+     * Whether the Moodle AI subsystem (Moodle 4.5+) has a provider that can generate text.
+     *
+     * @return bool
+     */
+    public static function coreai_available(): bool {
+        if (!class_exists(\core_ai\manager::class) || !class_exists(\core_ai\aiactions\generate_text::class)) {
+            return false;
+        }
+        try {
+            return \core\di::get(\core_ai\manager::class)->is_action_available(\core_ai\aiactions\generate_text::class);
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Generate text through the Moodle AI subsystem (the providers set up in Site administration > AI).
+     *
+     * The answer comes back in one piece, so it is not streamed.
+     *
+     * @param string $prompt The prompt text.
+     * @return array [text, error]: the generated text, or null and a message for the user.
+     */
+    private function run_coreai(string $prompt): array {
+        global $USER;
+
+        if (!self::coreai_available()) {
+            return [null, get_string('error_nocoreai', 'block_aipromptgen')];
+        }
+        $context = $this->context ?? \context_system::instance();
+        $manager = \core\di::get(\core_ai\manager::class);
+        $checkcontext = method_exists($manager, 'is_action_enabled_in_context');
+        if ($checkcontext && !$manager->is_action_enabled_in_context($context, \core_ai\aiactions\generate_text::class)) {
+            return [null, get_string('error_coreai_disabled', 'block_aipromptgen')];
+        }
+        if (!\core_ai\manager::get_user_policy_status((int)$USER->id)) {
+            return [null, get_string('error_coreai_policy', 'block_aipromptgen')];
+        }
+
+        $action = new \core_ai\aiactions\generate_text(
+            contextid: $context->id,
+            userid: (int)$USER->id,
+            prompttext: $prompt
+        );
+        try {
+            $response = $manager->process_action($action);
+        } catch (\Throwable $e) {
+            return [null, get_string('error_api', 'block_aipromptgen', $e->getMessage())];
+        }
+        if (!$response->get_success()) {
+            return [null, get_string('error_api', 'block_aipromptgen', $response->get_errormessage())];
+        }
+        $data = $response->get_response_data();
+        $text = trim((string)($data['generatedcontent'] ?? ''));
+        if ($text === '') {
+            return [null, get_string('error_unknownresponse', 'block_aipromptgen', '')];
+        }
+        return [$text, null];
     }
 
     /**
@@ -122,6 +196,8 @@ class ai_client {
                 return $this->setting('custom_endpoint') !== '';
             case 'ollama':
                 return $this->setting('ollama_endpoint') !== '';
+            case 'coreai':
+                return self::coreai_available();
             default:
                 return in_array($provider, self::PROVIDERS) && $this->setting($provider . '_apikey') !== '';
         }
@@ -299,6 +375,10 @@ class ai_client {
      * @return string The AI response text, or an error message.
      */
     public function send_request(string $provider, string $prompt): string {
+        if ($provider === 'coreai') {
+            [$text, $error] = $this->run_coreai($prompt);
+            return $error ?? $text;
+        }
         try {
             $request = $this->build_request($provider, $prompt, false);
         } catch (moodle_exception $e) {
@@ -333,6 +413,13 @@ class ai_client {
      * @return string|null Error message, or null on success.
      */
     public function stream_request(string $provider, string $prompt, callable $onchunk): ?string {
+        if ($provider === 'coreai') {
+            [$text, $error] = $this->run_coreai($prompt);
+            if ($error === null) {
+                $onchunk($text);
+            }
+            return $error;
+        }
         try {
             $request = $this->build_request($provider, $prompt, true);
         } catch (moodle_exception $e) {
