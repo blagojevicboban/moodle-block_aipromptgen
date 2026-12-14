@@ -58,12 +58,30 @@ final class ai_client_test extends \advanced_testcase {
     private function mock_manager(bool $available, ?response_generate_text $response = null): \core_ai\manager {
         $manager = $this->createMock(\core_ai\manager::class);
         $manager->method('is_action_available')->willReturn($available);
-        $manager->method('is_action_enabled_in_context')->willReturn(true);
+        if (method_exists($manager, 'is_action_enabled_in_context')) {
+            $manager->method('is_action_enabled_in_context')->willReturn(true);
+        }
         if ($response !== null) {
             $manager->method('process_action')->willReturn($response);
         }
         \core\di::set(\core_ai\manager::class, $manager);
         return $manager;
+    }
+
+    /**
+     * Build a text response; the constructor arguments differ between Moodle versions.
+     *
+     * @param bool $success Whether the request succeeded.
+     * @return response_generate_text
+     */
+    private function response(bool $success): response_generate_text {
+        $args = ['success' => $success];
+        if (!$success) {
+            $args += ['errorcode' => 500, 'error' => 'Server error', 'errormessage' => 'Boom'];
+        }
+        $known = array_map(fn(\ReflectionParameter $p) => $p->getName(),
+            (new \ReflectionMethod(response_generate_text::class, '__construct'))->getParameters());
+        return new response_generate_text(...array_intersect_key($args, array_flip($known)));
     }
 
     /**
@@ -91,7 +109,7 @@ final class ai_client_test extends \advanced_testcase {
      */
     public function test_generates_text(): void {
         $this->login_user_with_policy();
-        $response = new response_generate_text(success: true);
+        $response = $this->response(true);
         $response->set_response_data(['generatedcontent' => 'Hello class', 'id' => null, 'fingerprint' => null,
             'finishreason' => 'stop', 'prompttokens' => null, 'completiontokens' => null]);
         $this->mock_manager(true, $response);
@@ -112,7 +130,7 @@ final class ai_client_test extends \advanced_testcase {
      */
     public function test_provider_failure(): void {
         $this->login_user_with_policy();
-        $response = new response_generate_text(success: false, errorcode: 500, error: 'Server error', errormessage: 'Boom');
+        $response = $this->response(false);
         $this->mock_manager(true, $response);
 
         $client = new ai_client();
