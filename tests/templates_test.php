@@ -34,6 +34,15 @@ namespace block_aipromptgen;
  */
 final class templates_test extends \advanced_testcase {
     /**
+     * The admin setting classes are not loaded in unit tests.
+     */
+    protected function setUp(): void {
+        global $CFG;
+        parent::setUp();
+        require_once($CFG->libdir . '/adminlib.php');
+    }
+
+    /**
      * The built-in templates have a title and a prompt, and none is empty.
      */
     public function test_default_templates(): void {

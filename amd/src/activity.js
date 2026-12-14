@@ -82,7 +82,7 @@ define(['core/str', 'block_aipromptgen/markdown'], function(Str, Markdown) {
         new MutationObserver(prefill).observe(body, {childList: true, characterData: true, subtree: true});
         prefill();
 
-        button.addEventListener('click', function() {
+        button.addEventListener('click', async() => {
             const raw = body.textContent;
             if (raw.trim() === '') {
                 return;
@@ -95,31 +95,19 @@ define(['core/str', 'block_aipromptgen/markdown'], function(Str, Markdown) {
             data.append('name', nameInput.value || suggestName(raw));
             data.append('content', Markdown.renderMarkdown(raw));
             button.disabled = true;
-            fetch(url, {method: 'POST', body: data, credentials: 'same-origin'})
-                .then(function(response) {
-                    return response.json();
-                })
-                .then(function(json) {
-                    if (json.error) {
-                        return Str.get_string('activity:failed', 'block_aipromptgen', json.error).then(function(s) {
-                            show(status, s, null);
-                            return s;
-                        });
-                    }
-                    return Str.get_string('activity:created', 'block_aipromptgen').then(function(s) {
-                        show(status, s, json);
-                        return s;
-                    });
-                })
-                .catch(function(error) {
-                    return Str.get_string('activity:failed', 'block_aipromptgen', String(error)).then(function(s) {
-                        show(status, s, null);
-                        return s;
-                    });
-                })
-                .finally(function() {
-                    button.disabled = false;
-                });
+            try {
+                const response = await fetch(url, {method: 'POST', body: data, credentials: 'same-origin'});
+                const json = await response.json();
+                if (json.error) {
+                    show(status, await Str.get_string('activity:failed', 'block_aipromptgen', json.error), null);
+                } else {
+                    show(status, await Str.get_string('activity:created', 'block_aipromptgen'), json);
+                }
+            } catch (error) {
+                show(status, await Str.get_string('activity:failed', 'block_aipromptgen', String(error)), null);
+            } finally {
+                button.disabled = false;
+            }
         });
     };
 
