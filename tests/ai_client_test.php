@@ -79,8 +79,8 @@ final class ai_client_test extends \advanced_testcase {
         if (!$success) {
             $args += ['errorcode' => 500, 'error' => 'Server error', 'errormessage' => 'Boom'];
         }
-        $known = array_map(fn(\ReflectionParameter $p) => $p->getName(),
-            (new \ReflectionMethod(response_generate_text::class, '__construct'))->getParameters());
+        $params = (new \ReflectionMethod(response_generate_text::class, '__construct'))->getParameters();
+        $known = array_map(fn(\ReflectionParameter $p) => $p->getName(), $params);
         return new response_generate_text(...array_intersect_key($args, array_flip($known)));
     }
 
