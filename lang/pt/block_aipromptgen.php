@@ -23,6 +23,14 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['activity:create'] = 'Criar atividade';
+$string['activity:created'] = 'Criada, oculta dos alunos:';
+$string['activity:failed'] = 'Não foi possível criar a atividade: {$a}';
+$string['activity:name'] = 'Nome da atividade';
+$string['activity:section'] = 'Secção';
+$string['activity:type'] = 'Tipo de atividade';
+$string['activity:type_label'] = 'Etiqueta';
+$string['activity:type_page'] = 'Página';
 $string['aipromptgen:addinstance'] = 'Adicionar um novo bloco Gerador de Prompts de IA';
 $string['aipromptgen:manage'] = 'Usar o bloco Gerador de Prompts de IA no curso';
 $string['aipromptgen:myaddinstance'] = 'Adicionar o bloco Gerador de Prompts de IA ao Painel';
@@ -46,6 +54,8 @@ $string['classtype:review'] = 'Revisão/Recapitulação';
 $string['classtype:seminar'] = 'Seminário';
 $string['classtype:workshop'] = 'Workshop';
 $string['error_access'] = 'Erro de acesso: {$a}';
+$string['error_activity_empty'] = 'A atividade precisa de um nome e de algum conteúdo.';
+$string['error_activity_type'] = 'Este tipo de atividade não pode ser criado, ou não tem permissão para o adicionar.';
 $string['error_api'] = 'Erro do serviço de IA: {$a}';
 $string['error_connection'] = 'Não foi possível ligar ao serviço de IA: {$a}';
 $string['error_coreai_disabled'] = 'As ferramentas de IA estão desativadas neste curso.';
@@ -206,6 +216,8 @@ $string['setting:system_prompt_desc'] = 'Instrução personalizada enviada à IA
 $string['setting:temperature'] = 'Temperatura';
 $string['setting:temperature_desc'] = 'Controla a aleatoriedade das respostas da IA (0,0 = determinista, 2,0 = muito criativo). Predefinição: 0,7. Não é enviada ao Claude nem aos modelos GPT-5/série o, que aceitam apenas o valor predefinido.';
 $string['setting:templates'] = 'Modelos predefinidos (JSON)';
+$string['setting:templates_export'] = 'Transferir os modelos em uso como JSON (edite-os e cole o resultado acima)';
+$string['setting:templates_invalid'] = 'Os modelos têm de ser um array JSON de objetos com "title" e "prompt", por exemplo [{"title": "Glossary", "prompt": "..."}]. Problema: {$a}';
 $string['status_connecting'] = 'A ligar...';
 $string['status_done'] = 'Concluído';
 $string['status_error'] = 'Erro';
@@ -216,7 +228,12 @@ $string['status_started'] = 'Iniciado';
 $string['status_streaming'] = 'A transmitir...';
 $string['status_timeout'] = 'Tempo esgotado (incompleto)';
 $string['template_bloom_title'] = 'Perguntas da Taxonomia de Bloom';
+$string['template_differentiation_title'] = 'Atividades diferenciadas';
+$string['template_formative_title'] = 'Verificação formativa';
+$string['template_homework_title'] = 'Trabalhos de casa';
 $string['template_lessonplan_title'] = 'Rascunho de plano de aula';
+$string['template_project_title'] = 'Descrição do projeto';
+$string['template_rubric_title'] = 'Rubrica de avaliação';
 $string['template_socratic_title'] = 'Tutor socrático';
 $string['template_summary_title'] = 'Resumo executivo';
 $string['tooltip:editprompt'] = 'Edite o prompt gerado antes de enviar';

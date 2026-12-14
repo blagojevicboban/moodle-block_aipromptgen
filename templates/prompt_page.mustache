@@ -288,6 +288,25 @@
         <div id="ai4t-airesponse-html" class="form-control" style="display:none;padding:12px;max-height:45vh;overflow:auto;background:#f9f9f9;"></div>
         <pre id="ai4t-airesponse-code" class="form-control" style="display:none;padding:12px;max-height:45vh;overflow:auto;background:#fff;font-family:monospace;white-space:pre-wrap;"></pre>
     </div>
+    {{#cancreateactivity}}
+    <div class="ai4t-activity-row" id="ai4t-activity-row" style="padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <label for="ai4t-activity-name" class="sr-only">{{#str}}activity:name, block_aipromptgen{{/str}}</label>
+        <input type="text" id="ai4t-activity-name" class="form-control" style="width:auto;flex:1 1 200px;" maxlength="255" placeholder="{{#str}}activity:name, block_aipromptgen{{/str}}">
+        <label for="ai4t-activity-type" class="sr-only">{{#str}}activity:type, block_aipromptgen{{/str}}</label>
+        <select id="ai4t-activity-type" class="custom-select" style="width:auto;">
+            <option value="page">{{#str}}activity:type_page, block_aipromptgen{{/str}}</option>
+            <option value="label">{{#str}}activity:type_label, block_aipromptgen{{/str}}</option>
+        </select>
+        <label for="ai4t-activity-section" class="sr-only">{{#str}}activity:section, block_aipromptgen{{/str}}</label>
+        <select id="ai4t-activity-section" class="custom-select" style="width:auto;">
+            {{#sections}}
+            <option value="{{value}}">{{label}}</option>
+            {{/sections}}
+        </select>
+        <button type="button" class="btn btn-outline-primary" id="ai4t-activity-create">{{#str}}activity:create, block_aipromptgen{{/str}}</button>
+        <span id="ai4t-activity-status" role="status" style="display:none;font-style:italic;"></span>
+    </div>
+    {{/cancreateactivity}}
     <footer>
         <button type="button" class="btn btn-secondary ai4t-view-btn" id="ai4t-btn-raw" style="margin-right:4px;">{{#str}}view:raw, block_aipromptgen{{/str}}</button>
         <button type="button" class="btn btn-outline-secondary ai4t-view-btn" id="ai4t-btn-text" style="margin-right:4px;">{{#str}}view:text, block_aipromptgen{{/str}}</button>

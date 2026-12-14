@@ -23,6 +23,14 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['activity:create'] = 'Create activity';
+$string['activity:created'] = 'Created, hidden from students:';
+$string['activity:failed'] = 'Could not create the activity: {$a}';
+$string['activity:name'] = 'Activity name';
+$string['activity:section'] = 'Section';
+$string['activity:type'] = 'Activity type';
+$string['activity:type_label'] = 'Label';
+$string['activity:type_page'] = 'Page';
 $string['aipromptgen:addinstance'] = 'Add a new AI Prompt Generator block';
 $string['aipromptgen:manage'] = 'Use the AI Prompt Generator block in a course';
 $string['aipromptgen:myaddinstance'] = 'Add the AI Prompt Generator block to the Dashboard';
@@ -46,6 +54,8 @@ $string['classtype:review'] = 'Review/Revision';
 $string['classtype:seminar'] = 'Seminar';
 $string['classtype:workshop'] = 'Workshop';
 $string['error_access'] = 'Access error: {$a}';
+$string['error_activity_empty'] = 'The activity needs a name and some content.';
+$string['error_activity_type'] = 'This activity type cannot be created, or you are not allowed to add it.';
 $string['error_api'] = 'AI service error: {$a}';
 $string['error_connection'] = 'Could not connect to the AI service: {$a}';
 $string['error_coreai_disabled'] = 'AI tools are turned off in this course.';
@@ -216,6 +226,8 @@ $string['setting:templates_desc'] = 'A JSON array of templates. Each template sh
     "prompt": "Write a 5E lesson plan for {subject}.\n\nTopic: {topic}\nOutcomes: {outcomes}"
   }
 ]</pre>';
+$string['setting:templates_export'] = 'Download the templates now in use as JSON (edit them and paste the result above)';
+$string['setting:templates_invalid'] = 'The templates must be a JSON array of objects that each have a "title" and a "prompt", for example [{"title": "Glossary", "prompt": "..."}]. Problem: {$a}';
 $string['status_connecting'] = 'Connecting...';
 $string['status_done'] = 'Done';
 $string['status_error'] = 'Error';
@@ -231,12 +243,39 @@ Topic: {topic}
 Audience: {audience}
 Outcomes: {outcomes}';
 $string['template_bloom_title'] = 'Bloom\'s Taxonomy Questions';
+$string['template_differentiation_prompt'] = 'Design three versions of the same activity (support, core, extension) for:
+Subject: {subject}
+Topic: {topic}
+Audience: {audience}
+Outcomes: {outcomes}
+Keep the learning goal identical and change only the scaffolding and the level of challenge.';
+$string['template_differentiation_title'] = 'Differentiated Activities';
+$string['template_formative_prompt'] = 'Write a formative check of 5 questions in mixed formats, with an answer key and a short note on the misconception each question detects.
+Topic: {topic}
+Audience: {audience}
+Outcomes: {outcomes}';
+$string['template_formative_title'] = 'Formative Check';
+$string['template_homework_prompt'] = 'Suggest three homework tasks of 15-20 minutes each that practise {topic} for {audience}.
+For each task give the success criteria and an estimated time.
+Outcomes: {outcomes}';
+$string['template_homework_title'] = 'Homework Tasks';
 $string['template_lessonplan_prompt'] = 'Generate a structured lesson plan for a 45-minute session.
 Subject: {subject}
 Topic: {topic}
 Pedagogical Style: {style}
 Outcomes: {outcomes}';
 $string['template_lessonplan_title'] = 'Lesson Plan Draft';
+$string['template_project_prompt'] = 'Write a student-facing project brief for {subject}, topic: {topic}.
+Audience: {audience}
+Include the goal, the steps, the deliverables, a timeline and how it will be assessed against these outcomes: {outcomes}';
+$string['template_project_title'] = 'Project Brief';
+$string['template_rubric_prompt'] = 'Create an assessment rubric with 4 performance levels and 4-5 criteria for:
+Subject: {subject}
+Topic: {topic}
+Audience: {audience}
+Outcomes: {outcomes}
+Present it as a table and describe every level in observable terms.';
+$string['template_rubric_title'] = 'Assessment Rubric';
 $string['template_socratic_prompt'] = 'You are a Socratic tutor. Help the user understand {topic} by asking guiding questions.
 Current context: {subject}';
 $string['template_socratic_title'] = 'Socratic Tutor';

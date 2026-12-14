@@ -1,6 +1,13 @@
 Changes
 =======
 
+2.2.0 (2026-12-14)
+------------------
+* Added: Create activity. An AI response becomes a Page or Label in the chosen section, hidden from students (new createactivity.php, needs moodle/course:manageactivities).
+* Added: five quick templates (rubric, differentiated activities, formative check, homework, project brief).
+* Added: the templates setting is validated when saved, and a link downloads the templates in use as JSON.
+* Added: PHPUnit tests (activity, templates) and Node tests for Markdown, run in CI.
+
 2.1.0 (2026-12-14)
 ------------------
 * Added: Moodle AI provider (Moodle 4.5+), prompts go through the providers set up in Site administration. The answer is not streamed.

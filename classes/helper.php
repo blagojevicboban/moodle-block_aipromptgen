@@ -440,7 +440,9 @@ class helper {
 
         // Default templates if none configured.
         $templates = [];
-        foreach (['bloom', 'lessonplan', 'socratic', 'summary'] as $name) {
+        $names = ['bloom', 'lessonplan', 'socratic', 'summary', 'rubric', 'differentiation', 'formative',
+            'homework', 'project'];
+        foreach ($names as $name) {
             $templates[] = (object)[
                 'title' => get_string('template_' . $name . '_title', 'block_aipromptgen'),
                 'prompt' => get_string('template_' . $name . '_prompt', 'block_aipromptgen'),
@@ -498,5 +500,82 @@ class helper {
         }
 
         return true;
+    }
+    /** @var string[] Activity types an AI response can be turned into. */
+    public const ACTIVITY_TYPES = ['page', 'label'];
+
+    /**
+     * Sections of a course as options for the "create activity" dialog.
+     *
+     * @param \stdClass $course The course.
+     * @return array[] Each with 'value' (section number) and 'label'.
+     */
+    public static function get_section_options(\stdClass $course): array {
+        $options = [];
+        foreach (get_fast_modinfo($course)->get_section_info_all() as $section) {
+            if (method_exists($section, 'is_delegated') && $section->is_delegated()) {
+                continue;
+            }
+            $options[] = ['value' => (int)$section->section, 'label' => get_section_name($course, $section)];
+        }
+        return $options;
+    }
+
+    /**
+     * Create a hidden Page or Label from an AI response.
+     *
+     * The HTML is cleaned with the Moodle purifier, and the activity is hidden from students until the teacher checks it.
+     *
+     * @param \stdClass $course The course.
+     * @param string $type One of self::ACTIVITY_TYPES.
+     * @param int $sectionnum Section number; it is created when the course has fewer sections.
+     * @param string $name Activity name.
+     * @param string $html The response as HTML.
+     * @return int The new course module id.
+     * @throws \moodle_exception When the type is not allowed or the user cannot add it.
+     */
+    public static function create_activity(\stdClass $course, string $type, int $sectionnum, string $name, string $html): int {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/course/lib.php');
+        require_once($CFG->dirroot . '/course/modlib.php');
+        require_once($CFG->libdir . '/resourcelib.php');
+
+        if (!in_array($type, self::ACTIVITY_TYPES, true)) {
+            throw new \moodle_exception('error_activity_type', 'block_aipromptgen');
+        }
+        $context = \context_course::instance($course->id);
+        $module = $DB->get_record('modules', ['name' => $type, 'visible' => 1]);
+        if (!$module || !has_capability('mod/' . $type . ':addinstance', $context)) {
+            throw new \moodle_exception('error_activity_type', 'block_aipromptgen');
+        }
+        $name = \core_text::substr(trim($name), 0, 255);
+        $html = clean_text($html, FORMAT_HTML);
+        if ($name === '' || trim(strip_tags($html)) === '') {
+            throw new \moodle_exception('error_activity_empty', 'block_aipromptgen');
+        }
+        $sectionnum = max(0, $sectionnum);
+        course_create_sections_if_missing($course, $sectionnum);
+
+        $info = new \stdClass();
+        $info->modulename = $type;
+        $info->module = $module->id;
+        $info->course = $course->id;
+        $info->section = $sectionnum;
+        $info->visible = 0;
+        $info->visibleoncoursepage = 1;
+        $info->name = $name;
+        $editor = ['text' => '', 'format' => FORMAT_HTML, 'itemid' => 0];
+        if ($type === 'page') {
+            // Without a form, mod_page reads the content straight from these fields.
+            $info->content = $html;
+            $info->contentformat = FORMAT_HTML;
+            $info->display = RESOURCELIB_DISPLAY_AUTO;
+            $info->printintro = 0;
+            $info->printlastmodified = 1;
+        } else {
+            $editor['text'] = $html;
+        }
+        $info->introeditor = $editor;
+        return (int)add_moduleinfo($info, $course)->coursemodule;
     }
 }

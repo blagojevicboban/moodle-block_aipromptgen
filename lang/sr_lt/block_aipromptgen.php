@@ -24,6 +24,14 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['activity:create'] = 'Napravi aktivnost';
+$string['activity:created'] = 'Napravljeno, skriveno od učenika:';
+$string['activity:failed'] = 'Aktivnost nije napravljena: {$a}';
+$string['activity:name'] = 'Naziv aktivnosti';
+$string['activity:section'] = 'Odeljak';
+$string['activity:type'] = 'Tip aktivnosti';
+$string['activity:type_label'] = 'Oznaka (Label)';
+$string['activity:type_page'] = 'Stranica';
 $string['aipromptgen:addinstance'] = 'Dodavanje novog bloka generatora AI promptova';
 $string['aipromptgen:manage'] = 'Korišćenje bloka generatora AI promptova u kursu';
 $string['aipromptgen:myaddinstance'] = 'Dodavanje bloka generatora AI promptova na kontrolnu tablu';
@@ -47,6 +55,8 @@ $string['classtype:review'] = 'Ponavljanje/utvrđivanje';
 $string['classtype:seminar'] = 'Seminar';
 $string['classtype:workshop'] = 'Radionica';
 $string['error_access'] = 'Greška pristupa: {$a}';
+$string['error_activity_empty'] = 'Aktivnost mora da ima naziv i sadržaj.';
+$string['error_activity_type'] = 'Ovaj tip aktivnosti ne može da se napravi ili nemate pravo da ga dodate.';
 $string['error_api'] = 'Greška AI servisa: {$a}';
 $string['error_connection'] = 'Povezivanje sa AI servisom nije uspelo: {$a}';
 $string['error_coreai_disabled'] = 'AI alati su isključeni u ovom kursu.';
@@ -207,6 +217,8 @@ $string['setting:temperature'] = 'Temperatura';
 $string['setting:temperature_desc'] = 'Kontroliše nasumičnost AI odgovora (0.0 = deterministički, 2.0 = veoma kreativan). Podrazumevano: 0.7. Ne šalje se Claude-u ni GPT-5/o-serija modelima, koji prihvataju samo svoju podrazumevanu vrednost.';
 $string['setting:templates'] = 'Unapred definisani šabloni (JSON)';
 $string['setting:templates_desc'] = 'JSON niz šablona. Svaki šablon treba da bude objekat sa "title" i "prompt". Ako je prazno, koriste se podrazumevani šabloni.<br><br><b>Dostupni markeri:</b> {subject}, {topic}, {lesson}, {audience}, {outcomes}, {style}, {purpose}, {language}.';
+$string['setting:templates_export'] = 'Preuzmi šablone koji se trenutno koriste kao JSON (izmeni ih i nalepi rezultat iznad)';
+$string['setting:templates_invalid'] = 'Šabloni moraju biti JSON niz objekata od kojih svaki ima "title" i "prompt", na primer [{"title": "Glossary", "prompt": "..."}]. Problem: {$a}';
 $string['status_connecting'] = 'Povezivanje...';
 $string['status_done'] = 'Završeno';
 $string['status_error'] = 'Greška';
@@ -222,12 +234,39 @@ Tema: {topic}
 Ciljna grupa: {audience}
 Ishodi: {outcomes}';
 $string['template_bloom_title'] = 'Pitanja po Blumovoj taksonomiji';
+$string['template_differentiation_prompt'] = 'Osmisli tri verzije iste aktivnosti (podrška, osnovni nivo, proširenje) za:
+Predmet: {subject}
+Tema: {topic}
+Ciljna grupa: {audience}
+Ishodi: {outcomes}
+Cilj učenja neka ostane isti, a menjaj samo podršku i nivo izazova.';
+$string['template_differentiation_title'] = 'Diferencirane aktivnosti';
+$string['template_formative_prompt'] = 'Napiši formativnu proveru od 5 pitanja u različitim formatima, sa ključem odgovora i kratkom napomenom o pogrešnom shvatanju koje svako pitanje otkriva.
+Tema: {topic}
+Ciljna grupa: {audience}
+Ishodi: {outcomes}';
+$string['template_formative_title'] = 'Formativna provera';
+$string['template_homework_prompt'] = 'Predloži tri domaća zadatka od po 15-20 minuta kojima se vežba {topic} za ciljnu grupu: {audience}.
+Za svaki zadatak navedi kriterijume uspeha i procenjeno vreme.
+Ishodi: {outcomes}';
+$string['template_homework_title'] = 'Domaći zadaci';
 $string['template_lessonplan_prompt'] = 'Napravi strukturisanu pripremu za čas od 45 minuta.
 Predmet: {subject}
 Tema: {topic}
 Tip nastave: {style}
 Ishodi: {outcomes}';
 $string['template_lessonplan_title'] = 'Nacrt pripreme za čas';
+$string['template_project_prompt'] = 'Napiši opis projekta namenjen učenicima za predmet {subject}, tema: {topic}.
+Ciljna grupa: {audience}
+Navedi cilj, korake, rezultate koje treba predati, vremenski plan i kako će se ocenjivati u odnosu na ishode: {outcomes}';
+$string['template_project_title'] = 'Opis projekta';
+$string['template_rubric_prompt'] = 'Napravi rubriku za ocenjivanje sa 4 nivoa postignuća i 4-5 kriterijuma za:
+Predmet: {subject}
+Tema: {topic}
+Ciljna grupa: {audience}
+Ishodi: {outcomes}
+Prikaži je kao tabelu i opiši svaki nivo merljivim, vidljivim pokazateljima.';
+$string['template_rubric_title'] = 'Rubrika za ocenjivanje';
 $string['template_socratic_prompt'] = 'Ti si sokratovski tutor. Pomozi korisniku da razume {topic} postavljajući pitanja koja ga vode.
 Kontekst: {subject}';
 $string['template_socratic_title'] = 'Sokratovski tutor';

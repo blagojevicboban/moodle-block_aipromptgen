@@ -45,6 +45,14 @@ $PAGE->set_heading(get_string('pluginname', 'block_aipromptgen'));
 
 // Initialize JS.
 $PAGE->requires->js_call_amd('block_aipromptgen/ui', 'init');
+$cancreateactivity = has_capability('moodle/course:manageactivities', $context);
+if ($cancreateactivity) {
+    $PAGE->requires->js_call_amd('block_aipromptgen/activity', 'init', [
+        (new moodle_url('/blocks/aipromptgen/createactivity.php'))->out(false),
+        $courseid,
+        sesskey(),
+    ]);
+}
 
 // Fetch Data.
 $course = get_course($courseid);
@@ -164,6 +172,10 @@ $tmpldata = [
     'providersavailable' => $providersavailable,
 
     'airesponse_initial' => $airesponse,
+
+    // Create an activity from the response.
+    'cancreateactivity' => $cancreateactivity,
+    'sections' => $cancreateactivity ? helper::get_section_options($course) : [],
 ];
 
 echo $OUTPUT->render_from_template('block_aipromptgen/prompt_page', $tmpldata);

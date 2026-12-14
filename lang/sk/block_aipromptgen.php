@@ -23,6 +23,14 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['activity:create'] = 'Vytvoriť aktivitu';
+$string['activity:created'] = 'Vytvorené, skryté pred študentmi:';
+$string['activity:failed'] = 'Aktivitu sa nepodarilo vytvoriť: {$a}';
+$string['activity:name'] = 'Názov aktivity';
+$string['activity:section'] = 'Sekcia';
+$string['activity:type'] = 'Typ aktivity';
+$string['activity:type_label'] = 'Popisok';
+$string['activity:type_page'] = 'Stránka';
 $string['aipromptgen:addinstance'] = 'Pridať nový blok Generátor AI promptov';
 $string['aipromptgen:manage'] = 'Použiť blok Generátor AI promptov v kurze';
 $string['aipromptgen:myaddinstance'] = 'Pridať blok Generátor AI promptov na nástenku';
@@ -46,6 +54,8 @@ $string['classtype:review'] = 'Opakovanie/Revizia';
 $string['classtype:seminar'] = 'Seminár';
 $string['classtype:workshop'] = 'Workshop';
 $string['error_access'] = 'Chyba prístupu: {$a}';
+$string['error_activity_empty'] = 'Aktivita potrebuje názov a nejaký obsah.';
+$string['error_activity_type'] = 'Tento typ aktivity nemožno vytvoriť alebo nemáte oprávnenie ju pridať.';
 $string['error_api'] = 'Chyba služby AI: {$a}';
 $string['error_connection'] = 'Nepodarilo sa pripojiť k službe AI: {$a}';
 $string['error_coreai_disabled'] = 'Nástroje AI sú v tomto kurze vypnuté.';
@@ -206,6 +216,8 @@ $string['setting:system_prompt_desc'] = 'Vlastná inštrukcia odoslaná AI pred 
 $string['setting:temperature'] = 'Teplota';
 $string['setting:temperature_desc'] = 'Určuje náhodnosť odpovedí AI (0,0 = deterministické, 2,0 = veľmi kreatívne). Predvolene: 0,7. Neposiela sa do Claude ani do modelov GPT-5/rady o, ktoré akceptujú iba predvolenú hodnotu.';
 $string['setting:templates'] = 'Preddefinované šablóny (JSON)';
+$string['setting:templates_export'] = 'Stiahnuť aktuálne používané šablóny ako JSON (upravte ich a výsledok vložte vyššie)';
+$string['setting:templates_invalid'] = 'Šablóny musia byť pole JSON objektov, ktoré majú "title" a "prompt", napríklad [{"title": "Glossary", "prompt": "..."}]. Problém: {$a}';
 $string['status_connecting'] = 'Pripájanie...';
 $string['status_done'] = 'Hotovo';
 $string['status_error'] = 'Chyba';
@@ -216,7 +228,12 @@ $string['status_started'] = 'Spustené';
 $string['status_streaming'] = 'Prenos...';
 $string['status_timeout'] = 'Časový limit (neúplné)';
 $string['template_bloom_title'] = 'Otázky podľa Bloomovej taxonómie';
+$string['template_differentiation_title'] = 'Diferencované aktivity';
+$string['template_formative_title'] = 'Formatívna kontrola';
+$string['template_homework_title'] = 'Domáce úlohy';
 $string['template_lessonplan_title'] = 'Návrh plánu hodiny';
+$string['template_project_title'] = 'Zadanie projektu';
+$string['template_rubric_title'] = 'Hodnotiaca rubrika';
 $string['template_socratic_title'] = 'Sokratovský tútor';
 $string['template_summary_title'] = 'Manažérske zhrnutie';
 $string['tooltip:editprompt'] = 'Upravte vygenerovaný prompt pred odoslaním';

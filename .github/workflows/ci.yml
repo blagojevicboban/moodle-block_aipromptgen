@@ -111,6 +111,11 @@ jobs:
         if: ${{ !cancelled() && matrix.grunt }}
         run: moodle-plugin-ci grunt --max-lint-warnings 0
 
+      - name: Node tests
+        if: ${{ !cancelled() }}
+        run: node --test "tests/*.test.mjs"
+        working-directory: plugin
+
       - name: PHPUnit tests
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phpunit --fail-on-warning
