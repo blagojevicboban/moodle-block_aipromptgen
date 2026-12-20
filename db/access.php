@@ -46,13 +46,11 @@ $capabilities = [
         'clonepermissionsfrom' => 'moodle/site:manageblocks',
     ],
     'block/aipromptgen:myaddinstance' => [
-        'riskbitmask' => RISK_SPAM | RISK_XSS,
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => [
             // Usually allow users to add to Dashboard; restrict to managers to keep it teacher-only.
             'manager' => CAP_ALLOW,
         ],
-        'clonepermissionsfrom' => 'moodle/my:manageblocks',
     ],
 ];

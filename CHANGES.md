@@ -1,6 +1,10 @@
 Changes
 =======
 
+2.3.2 (2026-12-20)
+------------------
+* Fixed: every logged in user got the right to add the block to the Dashboard, cloned from moodle/my:manageblocks, which also made the security report flag the Authenticated user role. New installs give it only to managers. On a site that already has the block, remove block/aipromptgen:myaddinstance from the Authenticated user role by hand if it is not wanted.
+
 2.3.1 (2026-12-14)
 ------------------
 * Fixed: Send to AI is turned off when the chosen provider is not configured; the check looked for a mark that the provider list no longer shows.
