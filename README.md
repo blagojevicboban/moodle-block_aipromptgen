@@ -1,4 +1,7 @@
 # AI for Teachers - prompt generator (Moodle block)
+
+**Website:** [AIPromptGen on CodeLab Edu](https://codelabedu.com/) · [free question packs](https://codelabedu.com/packs)
+
 ### The plugin is a product of Erasmus project: KA220-VET - Cooperation partnerships in vocational education and training. Project Title: AI tools for VET schools
 
 Release: 2.0.0 (2026-11-01)
