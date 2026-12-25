@@ -113,6 +113,15 @@ Changelog (summary)
 - 0.2.0 (2025-08-25): Initial OpenAI ChatGPT send support and prompt builder refinements.
 - 0.1.0: First public prototype (prompt builder only).
 
+## Support the project
+
+This plugin is free and open source, and every feature in it stays free. If it is useful in your teaching, you can support its development:
+
+- [Sponsor on GitHub](https://github.com/sponsors/blagojevicboban)
+- [Donate via PayPal](https://paypal.me/blagojevicboban)
+
+A donation is voluntary. It does not unlock features or buy support. Bug reports and ideas are just as welcome in the issue tracker of this repository.
+
 ## License
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
